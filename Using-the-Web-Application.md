@@ -134,7 +134,7 @@ To see historical data for a given tank, follow these steps:
 ## Tank Level Thresholds Events
 The web application can also show the last 10 tank level threshold events. By events we mean, tank level exceeding the maximum threshold of **85%** or going back bellow it.
 
-We will cover it later on Lab 5.
+We will cover it later on [Lab 4](./Setting-up-AWS-IoT-Events).
 
 ## Recap: Overall User Experience
 The picture below illustrates the overall user experience for the web application:

@@ -13,27 +13,27 @@ When each tank published its telemetry data every 15 seconds, we process that da
 <details>
     <summary>tanks/+/telemetry</summary>
 
-As you saw on [Lab 1](1-connecting-wt-iot-core), each tank sends 15 datapoints every 15 seconds to the **tanks/+/telemetry** MQTT topic.
+As you saw on [Lab 1](./Connecting-to-AWS-IoT-Core), each tank sends 15 datapoints every 15 seconds to the **tanks/+/telemetry** MQTT topic.
 
 On AWS IoT Core, we have 2 AWS IoT rules:
-1. The first one, forwards that telemetry data to the **PutMetricData** AWS Lambda function that will publish all the datapoints as an Amazon CloudWatch custom metric. You can see the last 15 minutes of that metric on the web application, as described on [Lab2](2-webapp#Viewing-Historical-Data).
+1. The first one, forwards that telemetry data to the **PutMetricData** AWS Lambda function that will publish all the datapoints as an Amazon CloudWatch custom metric. You can see the last 15 minutes of that metric on the web application, as described on [Lab2](./Using-the-Web-Application#Viewing-Historical-Data).
 2. The second one, forwards that telemetry data to the **RepublishTankTelemetry** AWS Lambda function that gets the **last** data point on that set and republishes it to the **tanks/+/checkThresholds**  MQTT topic.
 </details>
 
 <details>
     <summary>tanks/+/checkThresholds</summary>
 
-This MQTT topic has an AWS IoT rule that sends that information to AWS IoT Events. On [Lab 4](4-iot-events.md), we will setup AWS IoT Evets to keep track of the tank state.
+This MQTT topic has an AWS IoT rule that sends that information to AWS IoT Events. On [Lab 4](./Setting-up-AWS-IoT-Events), we will setup AWS IoT Evets to keep track of the tank state.
 </details>
 
 <details>
     <summary>tanks/+/tankLevelEvent</summary>
 
-On [Lab 4](4-iot-events.md), we will setup AWS IoT Events to detect the tank status and publish it to this MQTT topic.
+On [Lab 4](./Setting-up-AWS-IoT-Events), we will setup AWS IoT Events to detect the tank status and publish it to this MQTT topic.
 </details>
 
 ## Step 1) Inspecting Message Payloads on MQTT Topics
-Lets inspect the message payload on the **tanks/+/telemetry** and **tanks/+/checkThresholds** MQTT topics (we will check **tanks/+/checkThresholds** on [Lab 4](4-iot-events.md)).
+Lets inspect the message payload on the **tanks/+/telemetry** and **tanks/+/checkThresholds** MQTT topics (we will check **tanks/+/checkThresholds** on [Lab 4](./Setting-up-AWS-IoT-Events)).
 
 You can check the message payloads by using the AWS IoT Core Console. To do that, please follow these steps:
 
