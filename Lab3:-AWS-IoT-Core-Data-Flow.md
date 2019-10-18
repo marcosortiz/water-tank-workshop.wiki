@@ -23,17 +23,17 @@ On AWS IoT Core, we have 2 AWS IoT rules:
 <details>
     <summary>tanks/+/checkThresholds</summary>
 
-This MQTT topic has an AWS IoT rule that sends that information to AWS IoT Events. On [Lab 4](./Setting-up-AWS-IoT-Events), we will setup AWS IoT Evets to keep track of the tank state.
+This MQTT topic has an AWS IoT rule that sends that information to AWS IoT Events. On [Lab 4](./Lab4:-Setting-up-AWS-IoT-Events), we will setup AWS IoT Evets to keep track of the tank state.
 </details>
 
 <details>
     <summary>tanks/+/tankLevelEvent</summary>
 
-On [Lab 4](./Setting-up-AWS-IoT-Events), we will setup AWS IoT Events to detect the tank status and publish it to this MQTT topic.
+On [Lab 4](./Lab4:-Setting-up-AWS-IoT-Events), we will setup AWS IoT Events to detect the tank status and publish it to this MQTT topic.
 </details>
 
 ## Step 1) Inspecting Message Payloads on MQTT Topics
-Lets inspect the message payload on the **tanks/+/telemetry** and **tanks/+/checkThresholds** MQTT topics (we will check **tanks/+/checkThresholds** on [Lab 4](./Setting-up-AWS-IoT-Events)).
+Lets inspect the message payload on the **tanks/+/telemetry** and **tanks/+/checkThresholds** MQTT topics (we will check **tanks/+/checkThresholds** on [Lab 4](./Lab4:-Setting-up-AWS-IoT-Events)).
 
 You can check the message payloads by using the AWS IoT Core Console. To do that, please follow these steps:
 
