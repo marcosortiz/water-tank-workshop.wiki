@@ -16,7 +16,7 @@ When each tank published its telemetry data every 15 seconds, we process that da
 As you saw on [Lab 1](./Connecting-to-AWS-IoT-Core), each tank sends 15 datapoints every 15 seconds to the **tanks/+/telemetry** MQTT topic.
 
 On AWS IoT Core, we have 2 AWS IoT rules:
-1. The first one, forwards that telemetry data to the **PutMetricData** AWS Lambda function that will publish all the datapoints as an Amazon CloudWatch custom metric. You can see the last 15 minutes of that metric on the web application, as described on [Lab2](./Using-the-Web-Application#Viewing-Historical-Data).
+1. The first one, forwards that telemetry data to the **PutMetricData** AWS Lambda function that will publish all the datapoints as an Amazon CloudWatch custom metric. You can see the last 15 minutes of that metric on the web application, as described on [Lab2](./Lab2:-Using-the-Web-Application#Viewing-Historical-Data).
 2. The second one, forwards that telemetry data to the **RepublishTankTelemetry** AWS Lambda function that gets the **last** data point on that set and republishes it to the **tanks/+/checkThresholds**  MQTT topic.
 </details>
 
