@@ -10,7 +10,7 @@ The picture bellow, illustrates the overall architecture of how this web applica
 ## Web Application Overview
 This is a ReacJS web application running on S3, behind a CloudFormation distribution. It also uses Amazon Cognito for authentication and authorization.
 
-You can access the web application at [http://bit.ly/aws-water-tank-workshop](http://bit.ly/aws-water-tank-workshop)
+You can access the web application at [http://bit.ly/aws-water-tank-gui](http://bit.ly/aws-water-tank-gui)
 
 After you login, this application will show you a list of water tanks currently provisioned on AWS IoT Core. For each tank, it will:
 
