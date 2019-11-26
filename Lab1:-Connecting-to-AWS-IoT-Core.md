@@ -12,138 +12,138 @@ Make sure the local network cable is plugged into the top ethernet port (eth0), 
 
 Make sure the Moxa demo unit is plugged into a power source, and turn on the red power switch located at the top-right of the unit.
 
-## Find your Greengrass Group
+## Using the Web Application
 
-On the [AWS Management Console home page](https://console.aws.amazon.com/console/home?region=us-east-1), type **greengrass** into the **Find Services** search bar.  Click the **IoT Greengrass** item (the first query result).
+It is very common on real IoT usecases to have a web and/or mobile application that allow your users to monitor your IoT devices. In this workshop, you will be using the web application to monitor your water tank.
 
-![Searching for Greengrass](./imgs/lab1/search-gg.gif)
+> **Note:** In fact, if you want, you will be able to see data for any tank being used by other attendees on this builder session. For documentation purpose, we will assume we are monitoring **Tank1**. If you are using another tank, please replace any occurances of **Tank1** by your tank name. 
 
-You should now be in the AWS IoT portal.  Under **Greengrass** in the left hand menu, click **Groups**.  Next, click the group card labeled with your tank number (i.e. Tank1-Group).
 
-![Finding Greengrass group](./imgs/lab1/find-gg.gif)
+Our web application uses ReacJS running on S3, behind a CloudFormation distribution. It also uses Amazon Cognito for authentication and authorization. You can access the web application at [bit.ly/aws-water-tank-gui](http://bit.ly/aws-water-tank-gui)
 
-You should land on your Greengrass group's deployments page.
+After you login, this application will show you a list of water tanks currently provisioned on AWS IoT Core. For each tank, it will:
 
-![Greengrass home](./imgs/lab1/deployments.png)
+1. **Display the reported thing shadow state:** After you connected your tank to AWS IoT Core on the previous lab, you tank is reporting its state to the corresponding thing shadow. Each tank, report 2 variables to the shadow:
+   1. **Telemetry Rate:** Let's say each tank is configured to send telemetry data every 15 seconds. Therefore, the telemetry rate is 4 tpm (telemetry pushes per minute). So, every 15 seconds, each tank publishes the last 15 values (one per second) of its tank level (in %).
+   2. **Maximum Tank Level Threshold**: Whenever we use any kind of fluid tanks in the field, we want to make sure that the tank levels are within safe threshold values. For this session, we have all the tanks configure with a max tank level threshold set to 85%.
+2. **Latest Tank Level**: When you load web app, it subscriber to the corresponding AWS IoT topic that the tanks are publishing telemetry to (tanks/Tank1/telemetry for Tank1). So, every 2 seconds (when your tank is publishing telemetry data) the web app that is subscribing to that topic is receiving live updates and rendering that on the page.
 
-## Examine Greengrass Group Configuration
+The picture bellow illustrates how we display the reported thing shadow state and lates telemetry data:
 
-On the left-hand pane, click **Lambdas**.  This view indicates which Lambda functions are configured to be deployed to your edge device.  You should see a function named **Greengrass-HelloWorld** (version number does not matter).
+![](./imgs/lab2/fig2.png)
 
-![Logging in](./imgs/lab1/find-lambda.gif)
 
-Next, click **Subscriptions** on the left-hand pane.  This view shows the allowed paths for MQTT communication on the edge device. You should see one entry - a subscription with a source of **Greengrass-HelloWorld**, target of **IoT Cloud**, and a topic of **hello/world/Tank{Number}**.
+## Monitoring Real-Time Telemetry
+You can check that payload your tank is sending to AWS IoT Core by using the AWS Console. To do that, please follow these steps:
 
-![Logging in](./imgs/lab1/find-subscription.gif)
+1. Open a new tab in your browser and go to the [Test section on the AWS IoT Core console](https://us-east-1.console.aws.amazon.com/iot/home?region=us-east-1#/test).
+2. On **Subscription topic** field, type **tanks/Tank1/telemetry** and click **Subscribe to topic**.
+3. Assuming your tank is connected, it should take up to 15 seconds before you can see the telemetry payload.
 
-On the left-hand pane, click **Deployments**. In the next section, you will deploy this Greengrass Group configuration to your edge device.
+![](./imgs/lab2/fig3.gif)
 
-![Logging in](./imgs/lab1/find-deployments.gif)
+The telemetry payload sent by each tank is basically a json document, with a telemetry object being an array of ojects with two fields:
 
-## Deploy Greengrass Configuration v1
+1. **recorded_at**: The epoch/unix timestamp that what value was recorded at.
+2. **tankLevel**: The tank level reading on that timestamp, in percentage.
 
-In the top-right corner of the **Deployments** view, click the **Actions** drop down, and click **Deploy**. You should see a green notification message, with the message '*Started Greengrass Group deployment*'.
+<details>
+  <summary>Click here to view a sample telemetry payload.</summary>
 
-After starting a deployment, you should see a new deployment item appear under the **Group history overview** grid.  Your deployment will start with an '*Is Pending*' status (gray circle), progress to '*In Progress*' status (yellow circle), and finally end with '*Successfully completed*' status (green circle).
+  ```json
+      {
+        "telemetry": [
+          {
+            "recorded_at": 1567730411459,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730412466,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730413470,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730414472,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730415475,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730416475,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730417479,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730418483,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730419484,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730420487,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730421490,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730422494,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730423495,
+            "tankLevel": 50
+          },
+          {
+            "recorded_at": 1567730424495,
+            "tankLevel": 50
+          }
+        ]
+      }
+  ```
 
-> Note: If your deployment results with a '*Failed*' status (red circle), please notify the event staff to troubleshoot.
+</details>
 
-![Logging in](./imgs/lab1/first-deploy.gif)
+## Monitoring Thing's Shadow
+The way the water tank logic was implemented, was to report its shadow state once it starts running and that is it. Those values don't change after that.
 
-![Logging in](./imgs/lab1/in-progress.png)
+You can check your tank's shadow by following these steps:
 
-![Logging in](./imgs/lab1/successfully-completed.png)
+1. Go to the [things list on the AWS IoT Core console](https://us-east-1.console.aws.amazon.com/iot/home?region=us-east-1#/thinghub).
+2. Click on **Thing1**.
+3. Click on **Shadow**.
+4. You should see under **shadow state** 2 fields under r**eported** values: **telemetryPerMinRate** and **maxTankLevelThreshold**. Those values should match what you see on the web application.
 
-## MQTT Test - hello/world
+![](./imgs/lab2/fig4.gif)
 
-After confirming a '*Successfully completed*' status for your Greengrass Group deployment, open a new browser tab, and access the AWS Management Console.
+## Viewing Historical Data
+It is nice to be able to see the actual tank level for any specific time, but what if we want to see historical data about the tank level changed over time? For that, we need to persist each tank telemetry on some sort of persistent layer. That could be a relational, object or time-series database, just to name a fiew options.
 
-On the AWS Management Console home page, type **iot core** into the **Find Services** search bar.  Click the **IoT Core** item (the first query result).
+For this demo, we used Amazon CloudWatch to store a custom tankLevel metric. Every time a tank publishes telemetry data to IoT Core, we leverage an AWS IoT Rule to record those values as a custom metric on Amazon CloudWatch.
 
-![Logging in](./imgs/lab1/search-ic.gif)
+To see historical data for a given tank, follow these steps:
 
-You should now be in the AWS IoT portal.  Click **Test** in the left hand menu.  Under **Subscription topic**, enter hello/world/Tank{NUMBER}, where {NUMBER} is your assigned tank number (i.e. hello/world/Tank1).
+1. Go to [http://bit.ly/aws-water-tank-workshop](http://bit.ly/aws-water-tank-workshop) and click the **View Historical Data** button for your given tank.
+2. A modal window will open. The app will then fetch the last *15 minutes* of tankLevel metric for the given tank from Amazon CloudWatch and plot it on a chart on the screen.
+3. Whenever new telemetry is published by the tank to AWS IoT Core, since our app is subscribing to that topic, it will receive the updates and refresh the chart in real-time.
 
-You should now see messages displayed every 5 seconds, coming from your device.  This is a simple hello world message - next, you will configure another Lambda function to publish datapoints captured from the liquid tape sensor.
+![](./imgs/lab2/fig5.gif)
 
-![Logging in](./imgs/lab1/mqtt-test.gif)
+## Tank Level Thresholds Events
+The web application can also show the last 10 tank level threshold events. By events we mean, tank level exceeding the maximum threshold of **85%** or going back bellow it.
 
-## Edit Greengrass Function Definition
+We will cover it later on [Lab 3](./Lab3:-Setting-up-AWS-IoT-Events).
 
-In the AWS Management Console home page, type **greengrass** into the **Find Services** search bar.  Click the **IoT Greengrass** item (the first query result).
-
-You should now be in the AWS IoT portal.  Under **Greengrass** in the left hand menu, click **Groups**.  Next, click the group card labeled with your tank number (i.e. Tank1-Group).
-
-After navigating back to your Greengrass group, click **Lambdas** in the left-hand pane.  Click **Add Lambda** in the right-hand corner, and then **Use existing Lambda** in the next prompt.  Search/select the Lambda function pre-built for your edge device, named **Tank#-GreengrassLambdaFunction**.  You should see this function uses **Python 3.7** runtime. Click **Next**.  Select the latest version for this function, and click **Finish**.
-
-![Logging in](./imgs/lab1/add-lambda.gif)
-
-![Logging in](./imgs/lab1/add-lambda2.gif)
-
-You should land in the **Lambdas** view for your Greengrass Group, and see your newly added function listed.  Click **...** in the top right-hand corner of your new function, and click **Edit configuration**.
-
-![Logging in](./imgs/lab1/edit-lambda.gif)
-
-In the **Group-specific Lambda configuration** view, ensure your Lambda has the following configuration:
-
-* Run as: **Use group default (currently: ggc_user/ggc_group)**
-* Containerization: **No container (always)**
-* Timeout: **25 Second**
-* Lambda lifecycle: **Make this function long-lived and keep it running indefinitely**
-* Input payload data type: **JSON**
-* Environment variables:
-
-Key  | Value
-------------- | -------------
-ADDRESS  | 524
-THING_NAME  | Tank#
-SENSOR_MIN | #.#####
-SENSOR_MAX | #.#####
-
-Click **Update**.  Then click the back arrow in the top-left corner of the portal to return back to your Greengrass group homepage.
-
-## Edit Greengrass Subscription Definition
-
-After navigating back to your Greengrass group, click **Suscriptions** in the left-hand pane.  Then lick **Add Subscription** in the right-hand corner.
-
-First, select a source.  Click the gray box under **Select a source**, and choose your recently configured Lambda function from the **Lambdas** tab.
-
-Next, select a target.  Click the gray box under **Select a target**, and choose **IoT Cloud**.  Click **Next**.
-
-In the **Filter your data with a topic** view, enter your topic filter: **tanks/Tank#/telemetry**.  Click **Next**, check your selection summary, and click **Finish**.
-
-![Logging in](./imgs/lab1/add-subscription.gif)
-
-## Deploy Greengrass Configuration v2
-
-In the top-right corner of the **Deployments** view, click the **Actions** drop down, and click **Deploy**. You should see a green notification message, with the message '*Started Greengrass Group deployment*'.
-
-After starting a deployment, you should see a new deployment item appear under the **Group history overview** grid.  Your deployment will start with an '*Is Pending*' status (gray circle), progress to '*In Progress*' status (yellow circle), and finally end with '*Successfully completed*' status (green circle).
-
-> Note: If your deployment results with a '*Failed*' status (red circle), please notify the event staff to troubleshoot.
-
-![Logging in](./imgs/lab1/first-deploy.gif)
-
-## MQTT Test - Sensor telemetry
-
-After confirming a '*Successfully completed*' status for your second Greengrass Group deployment, open a new browser tab, and access the AWS Management Console.
-
-On the AWS Management Console home page, type **iot core** into the **Find Services** search bar.  Click the **IoT Core** item (the first query result).
-
-You should now be in the AWS IoT portal.  Click **Test** in the left hand menu.  Under **Subscription topic**, enter ***tanks/Tank#/telemetry***.
-
-You should now see messages displayed every 15 seconds, coming from your device.  The message should have the following schema:
-
-```json
-{
-  "telemetry": [
-    {
-      "tankLevel": FLOAT,
-      "sensorValue": FLOAT,
-      "recorded_at": TIMESTAMP
-    }
-  ]
-}
-````
-
-![Logging in](./imgs/lab1/sensor-telemetry.gif)
+## Next
+Now that you connected your Tank to AWS IoT and understand how to monitor it using the web application, let's go to [Lab 2 - AWS IoT Core Data Flow](./Lab2:-AWS-IoT-Core-Data-Flow), to understand how are we processing the telemetry payload on AWS.

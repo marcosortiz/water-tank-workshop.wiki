@@ -29,3 +29,6 @@ Access the AWS console at [https://iot-water-tank-workshop.signin.aws.amazon.com
 ![Logging in](./imgs/prereqs/login.gif)
 
 You will be asked to change your password. On the **Old password** field, type your temp password: **OIG301**. On the **New password** field, type your new password. On the **Retype new password** field, retype your new password. Click **Confirm password change**.
+
+## Next
+Once you finished the steps above, please go ahead and start with [Lab 1 - Connecting to AWS IoT Core](./Lab1:-Connecting-to-AWS-IoT-Core)

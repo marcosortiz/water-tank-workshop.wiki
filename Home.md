@@ -18,21 +18,6 @@ On the left hand side, you can see the water tank device. It has a tank level se
 2. Pushes the data through AWS IoT Events, so we can keep track if the tank level is within acceptable thresholds or not. Whenever the tank level exceeds the maximum threshold value, it will push a notification to an Amazon SNS topic, so that subscripers to that topic can receive an e-mail or text message notification. The same is true, whenever the tank level comes back to a value below the maximum level threshold.
 </details>
 
-<details>
-    <summary>End User Experience</summary>
+## Next
 
-On the right hand side, you have a user that accesses a website running on S3 to monitor the water tank level. The website interact with 3 AWS services:
-
-1. It subscribes to an AWS IoT Core topic, to receive live telemetry from the tank.
-2. It can fetch historical water tank levels from Amazon CloudWatch logs
-3. I also fetchs an Amazon DynamoDB table, to display tank level threshold events.
-
-The animation bellow will give you an idea of what the user experience is like on that web application.
-
-![](./imgs/webapp-ux.gif)
-</details>
-
-
-## Instructions
-
-Make sure you follow the instructions on the **Prerequisites** section, before you start the labs.
+Make sure you follow the instructions on the [Prerequisites](./Prerequisites) section, before you start the labs.

@@ -109,7 +109,7 @@ Now that you created the detector model for your tank, lets take a minute to und
 
 ## Step 3) Setup SNS Subscriptions
 
-Before you can receive text or e-email notifications, you need to make sure you subsribe to the SNS topic. Please follow the following steps to subscribe to **Tank1** notifications:
+Before you can receive text or e-email notifications, you need to make sure you subsribe to the SNS topic. Please follow the following steps to subscribe to the notifications comming from your tank:
 
 ![](./imgs/lab4/fig8.gif)
 
@@ -117,7 +117,7 @@ Before you can receive text or e-email notifications, you need to make sure you 
 2. Click on the link on the **Name** column for the SNS topic with the name starting with **iot-water-tank-workshop-backend-TankLevelEvents-**.
 3. On the **Subscriptions** tab, click on **Create subscription**.
 
-Now you must choose what type of subscription you want to create:
+Now you must choose what type of subscription you want to create (choose only one). Unless you don't have a mobile phone available, I suggest you choose SMS:
 
 <details>
    <summary>1. Create an e-mail subscription (click for details).</summary>
@@ -126,7 +126,7 @@ Now you must choose what type of subscription you want to create:
 
    1. On the **Protocol** field, select **Email.**.
    2. On the **Endpoint** field, type a valid e-mail that you can access during this lab.
-   3. Since this SNS topic will receive notifications for all the water tanks on this workshops, you want to use a subscription filter polict, so you only receive notifications for Tank1. In order to do that, expand the **Subscription filter policy** panel and type the text bellow on the **JSON editor**:
+   3. Since this SNS topic will receive notifications for all the water tanks on this workshops, you want to use a subscription filter polict, so you only receive notifications for **Tank1**. In order to do that, expand the **Subscription filter policy** panel and type the text bellow on the **JSON editor**:
    ```json
    {
      "tankId": ["Tank1"]
@@ -154,7 +154,7 @@ Now you must choose what type of subscription you want to create:
    1. On the **Subscriptions** tab, click on **Create subscription**.
    2. On the **Protocol** field, select **SMS.**.
    3. On the **Endpoint** field, type a valid mobile number that can receive notifications from Amazon SNS.
-   4. Since this SNS topic will receive notifications for all the water tanks on this workshops, you want to use a subscription filter polict, so you only receive notifications for Tank1. In order to do that, expand the **Subscription filter policy** panel and type the text bellow on the **JSON editor**:
+   4. Since this SNS topic will receive notifications for all the water tanks on this workshops, you want to use a subscription filter polict, so you only receive notifications for **Tank1**. In order to do that, expand the **Subscription filter policy** panel and type the text bellow on the **JSON editor**:
    ```json
    {
      "tankId": ["Tank1"]
@@ -169,9 +169,9 @@ Now, all you have to do is to change the tank level in order to trigger the noti
 > **Note:** For documentation purpose, we will assume you are monitoring **Tank1**. If you are using another tank, please make sure you monitor your tank on the web app.
 
 1. Open the web application on your browser and keep an eye on it, so you can monitor the **Tank1** level.
-2. Fill up the tank slowly. As you feel it up, you should see the **Tank1** level widget change th tank level value. Please note that telemetry is sent every 15 seconds, so it can take up to 15 seconds for the new tank level value to reflect on the web app.
+2. Fill up the tank slowly. As you feel it up, you should see the **Tank1** level widget change th tank level value. Please note that telemetry is sent every 2 seconds, so it can take up to 2 seconds for the new tank level value to reflect on the web app.
 3. Once the tank level is **greater than 85%**, the web application should render the widget in red and you should receive a (SMS or e-mail) notification.
-4. Drain the tank slowly. As you drain it, you should see the **Tank1** level widget change th tank level value. Please note that telemetry is sent every 15 seconds, so it can take up to 15 seconds for the new tank level value to reflect on the web app.
+4. Drain the tank slowly. As you drain it, you should see the **Tank1** level widget change th tank level value. Please note that telemetry is sent every 2 seconds, so it can take up to 2 seconds for the new tank level value to reflect on the web app.
 5. Once the tank level is **less or equal to 85%**, the web application should render the widget in red and you should receive a (SMS or e-mail) notification.
 6. If you cliek on **View historical data** for your tank, you should be able to see:
    1. A chart with the last 15 minutes of tank level chages over time.
@@ -196,3 +196,16 @@ The videos bellow will give you an idea on how to use the web application to mon
 
    ![](./imgs/lab4/fig13.gif)
 </details>
+
+## That is it
+Congratulations, you successuflly completed this builder session! 
+
+Please keep in mind that, for the purpose of this workshop, your AWS IoT Event detector model was monitoring only your tank. However, you could use that single detector model to monitor thousands or evenmillion of tanks. 
+
+AWS IoT Events makes it easy to detect and respond to events that happen across multiple IoT devices, equipment subsystems, and applications. For the vast majority of IoT customers, IoT deployments consist of multiple pieces of equipment with many independent sensors. For those customers, detecting when a critical event has occurred is hard and requires the creation of custom logic, which in turn requires the engagement of specialized system integrators. AWS IoT Events makes it possible to easily and cost effectively detect events system-wide and respond with appropriate actions to drive results such as optimizing manufacturing efficiency or improving production quality.
+
+## Complete the Survey
+We want to make sure we are always bringing meaningful content for our customers at re:Invent. Please make sure you give us feedback by completing the session survey in the mobile app.
+
+Thank you and have a great re:Invent!
+
